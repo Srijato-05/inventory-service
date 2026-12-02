@@ -62,7 +62,7 @@ kubectl rollout history deploy/inventory-service
 git init -b main
 git add .
 git commit -m "feat: initial CI/CD pipeline for inventory-service"
-git remote add origin https://github.com/<your-username>/<your-repo>.git
+git remote add origin https://github.com/Srijato-05/inventory-service.git
 git push -u origin main
 gh run watch
 
