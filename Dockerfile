@@ -1,10 +1,11 @@
 # Stage 1: Dependency Cache & Compilation
 FROM maven:3.9.6-eclipse-temurin-17-alpine AS builder
 WORKDIR /workspace
+COPY .mvn ./.mvn
 COPY pom.xml .
-RUN mvn -B dependency:go-offline
+RUN mvn -B -s .mvn/settings.xml dependency:go-offline
 COPY src ./src
-RUN mvn -B clean package -DskipTests
+RUN mvn -B -s .mvn/settings.xml clean package -DskipTests
 
 # Stage 2: Minimal Hardened Production Runtime
 FROM eclipse-temurin:17-jre-alpine AS runtime
